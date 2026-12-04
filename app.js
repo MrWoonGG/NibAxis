@@ -186,14 +186,26 @@
 
   function extractLangBlock(body, lang) {
     if (!body) return "";
-    const regex = /<!--\s*lang:([a-z]{2})\s*-->([\s\S]*?)(?=<!--\s*lang:[a-z]{2}\s*-->|$)/gi;
-    const map = {};
-    let match;
-    while ((match = regex.exec(body)) !== null) {
-      map[match[1].toLowerCase()] = match[2].trim();
+    const text = body.replace(/\r\n/g, "\n");
+    const norm = (c) => (c === "ua" ? "uk" : c);
+
+    // Supports clean headers on their own line: "EN:", "## EN:", "UK:", "UA:", "RU:"
+    // as well as "<!-- lang:en -->"
+    const headerRe = /^(?:#{1,4}\s*(en|uk|ua|ru)\s*:?\s*|(en|uk|ua|ru)\s*:\s*|<!--\s*lang:(en|uk|ua|ru)\s*-->\s*)$/gim;
+    const markers = [];
+    let m;
+    while ((m = headerRe.exec(text)) !== null) {
+      const code = norm((m[1] || m[2] || m[3]).toLowerCase());
+      markers.push({ code, start: m.index, contentStart: headerRe.lastIndex });
     }
-    if (Object.keys(map).length === 0) return body;
-    return map[lang] || map.en || Object.values(map)[0] || body;
+    if (markers.length === 0) return text;
+
+    const map = {};
+    for (let i = 0; i < markers.length; i++) {
+      const end = i + 1 < markers.length ? markers[i + 1].start : text.length;
+      map[markers[i].code] = text.slice(markers[i].contentStart, end).trim();
+    }
+    return map[norm(lang)] || map.en || Object.values(map)[0] || text;
   }
 
   function escapeHtml(str) {
