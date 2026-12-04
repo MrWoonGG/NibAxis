@@ -252,11 +252,12 @@ h1 {
 /* Capabilities grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -271,11 +272,23 @@ h1 {
 }
 
 .card-media {
+  position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  background: #111419;
-  border-bottom: 1px solid var(--border);
+  background: var(--surface);
   overflow: hidden;
   cursor: zoom-in;
+}
+
+.card-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
 }
 
 .card-media img {
@@ -286,7 +299,7 @@ h1 {
 }
 
 .card-body {
-  padding: 18px 20px 20px;
+  padding: 12px 20px 20px;
 }
 
 .card h3 {

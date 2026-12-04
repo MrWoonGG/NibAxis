@@ -514,17 +514,41 @@
 
   applyLanguage(currentLang);
 
-  fetch(API_RELEASES, { headers: { Accept: "application/vnd.github+json" } })
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
-    .then((data) => {
-      cachedReleases = Array.isArray(data) ? data.filter((r) => !r.draft) : [];
-      renderReleases(cachedReleases);
-    })
-    .catch(() => {
-      releaseError = true;
-      renderEmpty(t("rel_error"));
-    });
+  const CACHE_KEY = "nibaxis_releases_v1";
+  const CACHE_TTL = 5 * 60 * 1000;
+
+  function loadCachedReleases() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (Date.now() - parsed.ts < CACHE_TTL && Array.isArray(parsed.data)) {
+        return parsed.data;
+      }
+    } catch {}
+    return null;
+  }
+
+  const fromCache = loadCachedReleases();
+  if (fromCache) {
+    cachedReleases = fromCache;
+    renderReleases(cachedReleases);
+  } else {
+    fetch(API_RELEASES, { headers: { Accept: "application/vnd.github+json" } })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        cachedReleases = Array.isArray(data) ? data.filter((r) => !r.draft) : [];
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: cachedReleases }));
+        } catch {}
+        renderReleases(cachedReleases);
+      })
+      .catch(() => {
+        releaseError = true;
+        renderEmpty(t("rel_error"));
+      });
+  }
 })();
