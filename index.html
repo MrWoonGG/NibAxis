@@ -29,42 +29,34 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-top">
-        <div class="hero-left">
-          <div class="meta-line">
-            <span class="dot"></span>
-            <span>Windows x64</span>
-            <span class="sep">/</span>
-            <span id="hero-version">…</span>
-          </div>
-          <h1 data-i18n="hero_title">Turn your 3D printer into a 2D pen plotter.</h1>
-          <p class="lead" data-i18n="hero_lead">
-            Import SVG, raster images, or vector text, fill shapes with concentric EDT contours, calibrate pen height safely, and send G-code straight to your printer.
-          </p>
+      <div class="hero-copy">
+        <div class="meta-line">
+          <span class="dot"></span>
+          <span>Windows x64</span>
+          <span class="sep">/</span>
+          <span id="hero-version">…</span>
         </div>
-
-        <div class="hero-download">
-          <div class="actions">
-            <a id="btn-installer" class="btn btn-primary" href="#release">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2.5v7.25m0 0L5 6.75m3 3 3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span id="btn-installer-label" data-i18n="dl_installer">Download Installer</span>
-            </a>
-            <a id="btn-portable" class="btn btn-secondary" href="#release">
-              <span id="btn-portable-label" data-i18n="dl_portable">Portable (.zip)</span>
-            </a>
-          </div>
-          <p id="download-meta" class="download-meta"></p>
+        <h1 data-i18n="hero_title">Turn your 3D printer into a 2D pen plotter.</h1>
+        <p class="lead" data-i18n="hero_lead">
+          Import SVG, raster images, or vector text, fill shapes with concentric EDT contours, calibrate pen height safely, and send G-code straight to your printer.
+        </p>
+        <div class="actions">
+          <a id="btn-installer" class="btn btn-primary" href="#release">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v7.25m0 0L5 6.75m3 3 3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="btn-installer-label" data-i18n="dl_installer">Download Installer</span>
+          </a>
+          <a id="btn-portable" class="btn btn-secondary" href="#release">
+            <span id="btn-portable-label" data-i18n="dl_portable">Portable (.zip)</span>
+          </a>
         </div>
+        <p id="download-meta" class="download-meta"></p>
       </div>
 
       <figure id="preview" class="app-frame">
-        <div class="app-frame-bar">
-          <span class="frame-title">NibAxis</span>
-          <span class="frame-hint" data-i18n="click_zoom">Click to expand</span>
-        </div>
         <img id="app-screenshot" src="screenshot.png" alt="NibAxis interface" loading="eager">
+        <span class="frame-hint" data-i18n="click_zoom">Click to expand</span>
       </figure>
     </section>
 
