@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,8 +19,7 @@
         <span>NibAxis</span>
       </a>
       <nav class="nav">
-        <a href="#preview" data-i18n="nav_preview">Interface</a>
-        <a href="#capabilities" data-i18n="nav_features">Features</a>
+        <a href="#capabilities" data-i18n="nav_features">Capabilities</a>
         <a href="#release" data-i18n="nav_release">Release</a>
         <a id="nav-download" class="nav-cta" href="#release" data-i18n="nav_download">Download</a>
       </nav>
@@ -38,24 +37,24 @@
         </div>
         <h1 data-i18n="hero_title">Turn your 3D printer into a 2D pen plotter.</h1>
         <p class="lead" data-i18n="hero_lead">
-          Import SVG, raster images, or vector text, fill shapes with concentric EDT contours, calibrate pen height safely, and send G-code straight to your printer.
+          Import SVG, raster images, or vector text, optimize toolpaths with concentric EDT fill, calibrate pen height safely, and send G-code straight to your printer.
         </p>
         <div class="actions">
           <a id="btn-installer" class="btn btn-primary" href="#release">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 2.5v7.25m0 0L5 6.75m3 3 3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 2.5v7.25m0 0L5 6.75m3 3 3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span id="btn-installer-label" data-i18n="dl_installer">Download Installer</span>
           </a>
-          <a id="btn-portable" class="btn btn-secondary" href="#release">
+          <a id="btn-portable" class="btn btn-ghost" href="#release">
             <span id="btn-portable-label" data-i18n="dl_portable">Portable (.zip)</span>
           </a>
         </div>
         <p id="download-meta" class="download-meta"></p>
       </div>
 
-      <figure id="preview" class="app-frame">
-        <img id="app-screenshot" src="screenshot.png" alt="NibAxis interface" loading="eager">
+      <figure id="preview" class="hero-visual">
+        <img src="screenshot.png" alt="NibAxis interface" loading="eager">
         <span class="frame-hint" data-i18n="click_zoom">Click to expand</span>
       </figure>
     </section>
@@ -66,32 +65,26 @@
       </div>
       <div class="grid">
         <article class="card">
-          <div class="card-num">01</div>
           <h3 data-i18n="cap1_title">SVG, Raster &amp; Vector Text</h3>
-          <p data-i18n="cap1_desc">Load SVG paths, trace PNG/JPG bitmaps with threshold control, or type directly using the built-in EN / UK / RU single-line vector font.</p>
+          <p data-i18n="cap1_desc">Load SVG paths, trace PNG/JPG bitmaps with threshold control, or lay out text using the built-in EN / UK / RU single-line vector font.</p>
         </article>
         <article class="card">
-          <div class="card-num">02</div>
           <h3 data-i18n="cap2_title">Concentric EDT Fill</h3>
           <p data-i18n="cap2_desc">Euclidean distance transform fills closed shapes evenly down to the center spine and chains contours into continuous spiral moves.</p>
         </article>
         <article class="card">
-          <div class="card-num">03</div>
           <h3 data-i18n="cap3_title">5-Stage Path Optimizer</h3>
-          <p data-i18n="cap3_desc">Deduplication, RDP simplification, micro-gap joining, continuous backtracking over already-drawn strokes, and nearest-neighbor sorting.</p>
+          <p data-i18n="cap3_desc">Deduplication, RDP simplification, micro-gap joining, continuous backtracking over drawn strokes, and nearest-neighbor sorting.</p>
         </article>
         <article class="card">
-          <div class="card-num">04</div>
           <h3 data-i18n="cap4_title">Z-Calibration &amp; Safety Guard</h3>
           <p data-i18n="cap4_desc">Interactive Z-height wizard, hard Z-floor validation in every G-code job, motor-hold safety lock, and instant hard E-STOP.</p>
         </article>
         <article class="card">
-          <div class="card-num">05</div>
           <h3 data-i18n="cap5_title">Universal Bed &amp; Pen Presets</h3>
           <p data-i18n="cap5_desc">Configurable bed dimensions (180×180 to 300×300 or custom), reusable JSON pen presets, and small-detail backlash compensation.</p>
         </article>
         <article class="card">
-          <div class="card-num">06</div>
           <h3 data-i18n="cap6_title">Direct Control &amp; Frame Alignment</h3>
           <p data-i18n="cap6_desc">Export standard G-code or send directly over LAN with live status, camera preview, and interactive corner-frame paper alignment.</p>
         </article>
@@ -127,7 +120,7 @@
     </div>
   </footer>
 
-  <!-- License Modal (loaded locally from LICENSE.md) -->
+  <!-- Localized License Modal (from LICENSE.md / LICENSE_uk.md / LICENSE_ru.md) -->
   <div id="license-modal" class="modal" hidden aria-modal="true" role="dialog">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-box">

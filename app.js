@@ -6,7 +6,6 @@
   const I18N = {
     uk: {
       page_title: "NibAxis — 2D плоттер із вашого 3D-принтера",
-      nav_preview: "Інтерфейс",
       nav_features: "Можливості",
       nav_release: "Реліз",
       nav_download: "Завантажити",
@@ -41,37 +40,36 @@
       rel_error: "Не вдалося завантажити дані релізу.",
       rel_no_notes: "Опис змін не вказано.",
       rel_assets: "Файли релізу",
-      rel_older: "Попередні версії",
-      kind_installer: "Інсталлер Windows (.exe)",
-      kind_portable: "Портативна версія (.zip)",
-      kind_other: "Архів / файл",
+      kind_installer: "Інсталлер Windows",
+      kind_portable: "Портативна версія",
+      kind_other: "Файл релізу",
       dl_action: "Завантажити ↓",
       dl_count: "завант.",
       footer_license: "Ліцензія",
+      license_file: "LICENSE_uk.md",
       locale: "uk-UA",
     },
     en: {
       page_title: "NibAxis — 2D Pen Plotter Control for 3D Printers",
-      nav_preview: "Interface",
-      nav_features: "Features",
+      nav_features: "Capabilities",
       nav_release: "Release",
       nav_download: "Download",
       hero_title: "Turn your 3D printer into a 2D pen plotter.",
       hero_lead:
-        "Import SVG, raster images, or vector text, fill shapes with concentric EDT contours, calibrate pen height safely, and send G-code straight to your printer.",
+        "Import SVG, raster images, or vector text, optimize toolpaths with concentric EDT fill, calibrate pen height safely, and send G-code straight to your printer.",
       dl_installer: "Download Installer",
       dl_portable: "Portable (.zip)",
       click_zoom: "Click to expand",
       cap_heading: "Capabilities",
       cap1_title: "SVG, Raster & Vector Text",
       cap1_desc:
-        "Load SVG paths, trace PNG/JPG bitmaps with threshold control, or type directly using the built-in EN / UK / RU single-line vector font.",
+        "Load SVG paths, trace PNG/JPG bitmaps with threshold control, or lay out text using the built-in EN / UK / RU single-line vector font.",
       cap2_title: "Concentric EDT Fill",
       cap2_desc:
         "Euclidean distance transform fills closed shapes evenly down to the center spine and chains contours into continuous spiral moves.",
       cap3_title: "5-Stage Path Optimizer",
       cap3_desc:
-        "Deduplication, RDP simplification, micro-gap joining, continuous backtracking over already-drawn strokes, and nearest-neighbor sorting.",
+        "Deduplication, RDP simplification, micro-gap joining, continuous backtracking over drawn strokes, and nearest-neighbor sorting.",
       cap4_title: "Z-Calibration & Safety Guard",
       cap4_desc:
         "Interactive Z-height wizard, hard Z-floor validation in every G-code job, motor-hold safety lock, and instant hard E-STOP.",
@@ -87,18 +85,17 @@
       rel_error: "Could not load release info.",
       rel_no_notes: "No changelog provided.",
       rel_assets: "Downloads",
-      rel_older: "Previous releases",
-      kind_installer: "Windows Installer (.exe)",
-      kind_portable: "Portable Archive (.zip)",
+      kind_installer: "Windows Installer",
+      kind_portable: "Portable",
       kind_other: "Release file",
       dl_action: "Download ↓",
       dl_count: "dl",
       footer_license: "License",
+      license_file: "LICENSE.md",
       locale: "en-US",
     },
     ru: {
       page_title: "NibAxis — 2D плоттер из вашего 3D-принтера",
-      nav_preview: "Интерфейс",
       nav_features: "Возможности",
       nav_release: "Релиз",
       nav_download: "Скачать",
@@ -133,13 +130,13 @@
       rel_error: "Не удалось загрузить данные релиза.",
       rel_no_notes: "Описание изменений не указано.",
       rel_assets: "Файлы релиза",
-      rel_older: "Предыдущие версии",
-      kind_installer: "Установщик Windows (.exe)",
-      kind_portable: "Портативная версия (.zip)",
+      kind_installer: "Установщик Windows",
+      kind_portable: "Портативная версия",
       kind_other: "Файл релиза",
       dl_action: "Скачать ↓",
       dl_count: "скач.",
       footer_license: "Лицензия",
+      license_file: "LICENSE_ru.md",
       locale: "ru-RU",
     },
   };
@@ -147,6 +144,7 @@
   let currentLang = detectLanguage();
   let cachedReleases = null;
   let releaseError = false;
+  const licenseCache = {};
 
   const heroVersion = document.getElementById("hero-version");
   const btnInstaller = document.getElementById("btn-installer");
@@ -158,11 +156,16 @@
   const releaseCard = document.getElementById("release-card");
   const olderBox = document.getElementById("older-releases");
   const relSub = document.getElementById("rel-sub");
+  const licenseModal = document.getElementById("license-modal");
+  const licenseBody = document.getElementById("license-body");
 
   function detectLanguage() {
     const saved = localStorage.getItem("nibaxis_lang");
     if (saved && I18N[saved]) return saved;
-    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    const langs =
+      navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
     for (const raw of langs) {
       const code = String(raw).toLowerCase().slice(0, 2);
       if (code === "uk") return "uk";
@@ -176,26 +179,16 @@
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
   }
 
-  function applyLanguage(lang) {
-    currentLang = I18N[lang] ? lang : "en";
-    localStorage.setItem("nibaxis_lang", currentLang);
-    document.documentElement.lang = currentLang;
-    document.title = t("page_title");
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (key) el.textContent = t(key);
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
-    });
-
-    if (cachedReleases !== null) {
-      renderReleases(cachedReleases);
-    } else if (releaseError) {
-      renderEmpty(t("rel_error"));
+  function extractLangBlock(body, lang) {
+    if (!body) return "";
+    const regex = /<!--\s*lang:([a-z]{2})\s*-->([\s\S]*?)(?=<!--\s*lang:[a-z]{2}\s*-->|$)/gi;
+    const map = {};
+    let match;
+    while ((match = regex.exec(body)) !== null) {
+      map[match[1].toLowerCase()] = match[2].trim();
     }
+    if (Object.keys(map).length === 0) return body;
+    return map[lang] || map.en || Object.values(map)[0] || body;
   }
 
   function escapeHtml(str) {
@@ -333,12 +326,10 @@
     if (installer) {
       btnInstaller.href = installer.browser_download_url;
       btnInstallerLabel.textContent = `${t("dl_installer")} (${tag})`;
-      btnInstaller.hidden = false;
       navDownload.href = installer.browser_download_url;
     } else if (primary) {
       btnInstaller.href = primary.browser_download_url;
       btnInstallerLabel.textContent = `${t("nav_download")} (${tag})`;
-      btnInstaller.hidden = false;
       navDownload.href = primary.browser_download_url;
     }
 
@@ -346,15 +337,13 @@
       btnPortable.href = portable.browser_download_url;
       btnPortableLabel.textContent = `${t("dl_portable")} · ${formatBytes(portable.size)}`;
       btnPortable.hidden = false;
-    } else if (!installer && portable) {
-      btnPortable.hidden = true;
     } else {
-      btnPortable.hidden = !portable;
+      btnPortable.hidden = true;
     }
 
     const metaParts = [];
-    if (installer) metaParts.push(`${installer.name} (${formatBytes(installer.size)})`);
-    else if (primary) metaParts.push(`${primary.name} (${formatBytes(primary.size)})`);
+    if (installer) metaParts.push(`${installer.name} · ${formatBytes(installer.size)}`);
+    else if (primary) metaParts.push(`${primary.name} · ${formatBytes(primary.size)}`);
     downloadMeta.textContent = metaParts.join(" · ");
 
     const sortedAssets = [...assets].sort((a, b) => {
@@ -366,30 +355,37 @@
       ? `<span class="tag-pill prerelease">pre-release</span>`
       : "";
 
+    const localizedNotes = extractLangBlock(rel.body, currentLang);
+
     const assetsHtml = sortedAssets.length
       ? `
         <div class="release-assets">
           <div class="assets-label">${escapeHtml(t("rel_assets"))}</div>
-          ${sortedAssets
-            .map((a) => {
-              const kind = classifyAsset(a);
-              const size = formatBytes(a.size);
-              const dl = typeof a.download_count === "number" ? `${a.download_count} ${t("dl_count")}` : "";
-              return `
-                <a class="asset-card" href="${escapeHtml(a.browser_download_url)}">
-                  <div class="asset-top">
-                    <span class="asset-kind">${escapeHtml(assetLabel(kind))}</span>
-                    <span class="asset-dl">${escapeHtml(t("dl_action"))}</span>
-                  </div>
-                  <div class="asset-name">${escapeHtml(a.name)}</div>
-                  <div class="asset-stats">
-                    ${size ? `<span>${escapeHtml(size)}</span>` : ""}
-                    ${dl ? `<span>${escapeHtml(dl)}</span>` : ""}
-                  </div>
-                </a>
-              `;
-            })
-            .join("")}
+          <div class="asset-list">
+            ${sortedAssets
+              .map((a) => {
+                const kind = classifyAsset(a);
+                const size = formatBytes(a.size);
+                const dl =
+                  typeof a.download_count === "number"
+                    ? `${a.download_count} ${t("dl_count")}`
+                    : "";
+                return `
+                  <a class="asset-row" href="${escapeHtml(a.browser_download_url)}">
+                    <span class="asset-left">
+                      <span class="asset-kind">${escapeHtml(assetLabel(kind))}</span>
+                      <span class="asset-name">${escapeHtml(a.name)}</span>
+                    </span>
+                    <span class="asset-meta">
+                      ${size ? `<span>${escapeHtml(size)}</span>` : ""}
+                      ${dl ? `<span>${escapeHtml(dl)}</span>` : ""}
+                      <span class="asset-dl">${escapeHtml(t("dl_action"))}</span>
+                    </span>
+                  </a>
+                `;
+              })
+              .join("")}
+          </div>
         </div>
       `
       : "";
@@ -403,13 +399,12 @@
         </div>
         ${dateStr ? `<span class="release-date">${escapeHtml(dateStr)}</span>` : ""}
       </div>
-      <div class="release-body-grid">
-        <div class="release-notes">${renderMarkdown(rel.body)}</div>
-        ${assetsHtml}
+      <div class="release-notes">
+        ${renderMarkdown(localizedNotes)}
       </div>
+      ${assetsHtml}
     `;
 
-    // Previous releases (if any)
     if (list.length > 1) {
       olderBox.hidden = false;
       olderBox.innerHTML = list
@@ -426,7 +421,7 @@
                 </span>
                 <span class="release-date">${escapeHtml(rDate)}</span>
               </summary>
-              <div class="release-notes">${renderMarkdown(r.body)}</div>
+              <div class="release-notes">${renderMarkdown(extractLangBlock(r.body, currentLang))}</div>
             </details>
           `;
         })
@@ -436,32 +431,62 @@
     }
   }
 
-  // Language buttons
+  async function loadLicenseForLang(lang) {
+    const file = (I18N[lang] && I18N[lang].license_file) || "LICENSE.md";
+    if (licenseCache[file]) {
+      licenseBody.innerHTML = licenseCache[file];
+      return;
+    }
+    licenseBody.innerHTML = "<p>…</p>";
+    try {
+      let res = await fetch(file);
+      if (!res.ok && file !== "LICENSE.md") {
+        res = await fetch("LICENSE.md");
+      }
+      const text = await res.text();
+      const html = renderMarkdown(text);
+      licenseCache[file] = html;
+      licenseBody.innerHTML = html;
+    } catch {
+      licenseBody.innerHTML = "<p>Copyright (c) 2026 NibAxis. All rights reserved.</p>";
+    }
+  }
+
+  function applyLanguage(lang) {
+    currentLang = I18N[lang] ? lang : "en";
+    localStorage.setItem("nibaxis_lang", currentLang);
+    document.documentElement.lang = currentLang;
+    document.title = t("page_title");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+    });
+
+    if (cachedReleases !== null) {
+      renderReleases(cachedReleases);
+    } else if (releaseError) {
+      renderEmpty(t("rel_error"));
+    }
+
+    if (!licenseModal.hidden) {
+      loadLicenseForLang(currentLang);
+    }
+  }
+
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
   });
 
-  // License modal (parsed directly from local LICENSE.md — no GitHub redirect)
-  const licenseModal = document.getElementById("license-modal");
-  const licenseBody = document.getElementById("license-body");
-  let licenseLoaded = false;
-
-  document.getElementById("open-license").addEventListener("click", async () => {
+  document.getElementById("open-license").addEventListener("click", () => {
     licenseModal.hidden = false;
-    if (!licenseLoaded) {
-      licenseBody.innerHTML = "<p>…</p>";
-      try {
-        const res = await fetch("LICENSE.md");
-        const text = await res.text();
-        licenseBody.innerHTML = renderMarkdown(text);
-        licenseLoaded = true;
-      } catch {
-        licenseBody.innerHTML = "<p>Copyright (c) 2026 NibAxis. All rights reserved.</p>";
-      }
-    }
+    loadLicenseForLang(currentLang);
   });
 
-  // Screenshot lightbox
   const zoomModal = document.getElementById("zoom-modal");
   document.getElementById("preview").addEventListener("click", () => {
     zoomModal.hidden = false;
@@ -481,7 +506,6 @@
     }
   });
 
-  // Init language + fetch releases
   applyLanguage(currentLang);
 
   fetch(API_RELEASES, { headers: { Accept: "application/vnd.github+json" } })
