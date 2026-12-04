@@ -498,6 +498,17 @@
       btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
     });
 
+    // Switch hero and feature screenshots to match active language
+    const imgVer = "v=9";
+    const heroImg = document.getElementById("hero-img");
+    if (heroImg) {
+      heroImg.src = `img/${currentLang}/hero.png?${imgVer}`;
+    }
+    document.querySelectorAll("[data-cap-img]").forEach((img) => {
+      const cap = img.getAttribute("data-cap-img");
+      img.src = `img/${currentLang}/${cap}.png?${imgVer}`;
+    });
+
     if (cachedReleases !== null) {
       renderReleases(cachedReleases);
     } else if (releaseError) {
@@ -521,12 +532,13 @@
   const zoomModal = document.getElementById("zoom-modal");
   const zoomImg = document.getElementById("zoom-img");
   document.getElementById("preview").addEventListener("click", () => {
-    zoomImg.src = "screenshot.png";
+    zoomImg.src = `img/${currentLang}/hero.png?v=9`;
     zoomModal.hidden = false;
   });
-  document.querySelectorAll("[data-zoom-src]").forEach((el) => {
+  document.querySelectorAll("[data-cap]").forEach((el) => {
     el.addEventListener("click", () => {
-      zoomImg.src = el.getAttribute("data-zoom-src");
+      const cap = el.getAttribute("data-cap");
+      zoomImg.src = `img/${currentLang}/${cap}.png?v=9`;
       zoomModal.hidden = false;
     });
   });
