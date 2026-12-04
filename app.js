@@ -40,6 +40,8 @@
       rel_error: "Не вдалося завантажити дані релізу.",
       rel_no_notes: "Опис змін не вказано.",
       rel_assets: "Файли релізу",
+      rel_older_title: "Попередні релізи",
+      rel_older_empty: "Попередніх релізів поки немає — це перший публічний реліз.",
       kind_installer: "Інсталлер Windows",
       kind_portable: "Портативна версія",
       kind_other: "Файл релізу",
@@ -85,6 +87,8 @@
       rel_error: "Could not load release info.",
       rel_no_notes: "No changelog provided.",
       rel_assets: "Downloads",
+      rel_older_title: "Previous Releases",
+      rel_older_empty: "No previous releases yet — this is the initial public release.",
       kind_installer: "Windows Installer",
       kind_portable: "Portable",
       kind_other: "Release file",
@@ -130,6 +134,8 @@
       rel_error: "Не удалось загрузить данные релиза.",
       rel_no_notes: "Описание изменений не указано.",
       rel_assets: "Файлы релиза",
+      rel_older_title: "Предыдущие релизы",
+      rel_older_empty: "Предыдущих релизов пока нет — это первый публичный релиз.",
       kind_installer: "Установщик Windows",
       kind_portable: "Портативная версия",
       kind_other: "Файл релиза",
@@ -344,23 +350,17 @@
     else if (primary) metaParts.push(`${primary.name} · ${formatBytes(primary.size)}`);
     downloadMeta.textContent = metaParts.join(" · ");
 
-    const sortedAssets = [...assets].sort((a, b) => {
-      const order = { installer: 0, portable: 1, other: 2 };
-      return order[classifyAsset(a)] - order[classifyAsset(b)];
-    });
-
-    const prereleaseBadge = rel.prerelease
-      ? `<span class="tag-pill prerelease">pre-release</span>`
-      : "";
-
-    const localizedNotes = extractLangBlock(rel.body, currentLang);
-
-    const assetsHtml = sortedAssets.length
-      ? `
+    const renderAssetsBlock = (relAssets) => {
+      if (!Array.isArray(relAssets) || relAssets.length === 0) return "";
+      const sorted = [...relAssets].sort((a, b) => {
+        const order = { installer: 0, portable: 1, other: 2 };
+        return order[classifyAsset(a)] - order[classifyAsset(b)];
+      });
+      return `
         <div class="release-assets">
           <div class="assets-label">${escapeHtml(t("rel_assets"))}</div>
           <div class="asset-list">
-            ${sortedAssets
+            ${sorted
               .map((a) => {
                 const kind = classifyAsset(a);
                 const size = formatBytes(a.size);
@@ -385,8 +385,15 @@
               .join("")}
           </div>
         </div>
-      `
+      `;
+    };
+
+    const prereleaseBadge = rel.prerelease
+      ? `<span class="tag-pill prerelease">pre-release</span>`
       : "";
+
+    const localizedNotes = extractLangBlock(rel.body, currentLang);
+    const assetsHtml = renderAssetsBlock(assets);
 
     releaseCard.innerHTML = `
       <div class="release-header">
@@ -403,29 +410,43 @@
       ${assetsHtml}
     `;
 
+    olderBox.hidden = false;
     if (list.length > 1) {
-      olderBox.hidden = false;
-      olderBox.innerHTML = list
-        .slice(1)
-        .map((r) => {
-          const rTag = r.tag_name || "";
-          const rDate = formatDate(r.published_at || r.created_at);
-          return `
-            <details class="older-item">
-              <summary>
-                <span class="release-title-group">
-                  <span class="tag-pill">${escapeHtml(rTag)}</span>
-                  <span>${escapeHtml(r.name || rTag)}</span>
-                </span>
-                <span class="release-date">${escapeHtml(rDate)}</span>
-              </summary>
-              <div class="release-notes">${renderMarkdown(extractLangBlock(r.body, currentLang))}</div>
-            </details>
-          `;
-        })
-        .join("");
+      olderBox.innerHTML = `
+        <div class="older-head">${escapeHtml(t("rel_older_title"))}</div>
+        ${list
+          .slice(1)
+          .map((r) => {
+            const rTag = r.tag_name || "";
+            const rDate = formatDate(r.published_at || r.created_at);
+            const rPre = r.prerelease
+              ? `<span class="tag-pill prerelease">pre-release</span>`
+              : "";
+            return `
+              <details class="older-item">
+                <summary>
+                  <span class="release-title-group">
+                    <span class="tag-pill">${escapeHtml(rTag)}</span>
+                    ${rPre}
+                    <span>${escapeHtml(r.name || rTag)}</span>
+                  </span>
+                  <span class="older-right">
+                    <span class="release-date">${escapeHtml(rDate)}</span>
+                    <span class="older-chevron">▾</span>
+                  </span>
+                </summary>
+                <div class="release-notes">${renderMarkdown(extractLangBlock(r.body, currentLang))}</div>
+                ${renderAssetsBlock(r.assets)}
+              </details>
+            `;
+          })
+          .join("")}
+      `;
     } else {
-      olderBox.hidden = true;
+      olderBox.innerHTML = `
+        <div class="older-head">${escapeHtml(t("rel_older_title"))}</div>
+        <div class="older-empty">${escapeHtml(t("rel_older_empty"))}</div>
+      `;
     }
   }
 

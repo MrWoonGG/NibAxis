@@ -523,10 +523,26 @@ h1 {
 
 /* Older releases */
 .older-releases {
-  margin-top: 14px;
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.older-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.older-empty {
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: var(--text-dim);
 }
 
 .older-item {
@@ -543,7 +559,23 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   font-size: 14px;
+}
+
+.older-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.older-chevron {
+  color: var(--text-dim);
+  transition: transform 0.15s ease;
+}
+
+.older-item[open] .older-chevron {
+  transform: rotate(180deg);
 }
 
 .older-item summary::-webkit-details-marker {
