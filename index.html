@@ -65,28 +65,58 @@
       </div>
       <div class="grid">
         <article class="card">
-          <h3 data-i18n="cap1_title">SVG, Raster &amp; Vector Text</h3>
-          <p data-i18n="cap1_desc">Load SVG paths, trace PNG/JPG bitmaps with threshold control, or lay out text using the built-in EN / UK / RU single-line vector font.</p>
+          <div class="card-media" data-zoom-src="img/cap1.png">
+            <img src="img/cap1.png" alt="SVG, Raster &amp; Vector Text" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="cap1_title">SVG, Raster &amp; Vector Text</h3>
+            <p data-i18n="cap1_desc">Load SVG paths, trace PNG/JPG bitmaps with threshold control, or lay out text using the built-in EN / UK / RU single-line vector font.</p>
+          </div>
         </article>
         <article class="card">
-          <h3 data-i18n="cap2_title">Concentric EDT Fill</h3>
-          <p data-i18n="cap2_desc">Euclidean distance transform fills closed shapes evenly down to the center spine and chains contours into continuous spiral moves.</p>
+          <div class="card-media" data-zoom-src="img/cap2.png">
+            <img src="img/cap2.png" alt="Concentric EDT Fill" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="cap2_title">Concentric EDT Fill</h3>
+            <p data-i18n="cap2_desc">Euclidean distance transform fills closed shapes evenly down to the center spine and chains contours into continuous spiral moves.</p>
+          </div>
         </article>
         <article class="card">
-          <h3 data-i18n="cap3_title">5-Stage Path Optimizer</h3>
-          <p data-i18n="cap3_desc">Deduplication, RDP simplification, micro-gap joining, continuous backtracking over drawn strokes, and nearest-neighbor sorting.</p>
+          <div class="card-media" data-zoom-src="img/cap3.png">
+            <img src="img/cap3.png" alt="5-Stage Path Optimizer" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="cap3_title">5-Stage Path Optimizer</h3>
+            <p data-i18n="cap3_desc">Deduplication, RDP simplification, micro-gap joining, continuous backtracking over drawn strokes, and nearest-neighbor sorting.</p>
+          </div>
         </article>
         <article class="card">
-          <h3 data-i18n="cap4_title">Z-Calibration &amp; Safety Guard</h3>
-          <p data-i18n="cap4_desc">Interactive Z-height wizard, hard Z-floor validation in every G-code job, motor-hold safety lock, and instant hard E-STOP.</p>
+          <div class="card-media" data-zoom-src="img/cap4.png">
+            <img src="img/cap4.png" alt="Z-Calibration &amp; Safety Guard" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="cap4_title">Z-Calibration &amp; Safety Guard</h3>
+            <p data-i18n="cap4_desc">Interactive Z-height wizard, hard Z-floor validation in every G-code job, motor-hold safety lock, and instant hard E-STOP.</p>
+          </div>
         </article>
         <article class="card">
-          <h3 data-i18n="cap5_title">Universal Bed &amp; Pen Presets</h3>
-          <p data-i18n="cap5_desc">Configurable bed dimensions (180×180 to 300×300 or custom), reusable JSON pen presets, and small-detail backlash compensation.</p>
+          <div class="card-media" data-zoom-src="img/cap5.png">
+            <img src="img/cap5.png" alt="Universal Bed &amp; Pen Presets" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="cap5_title">Universal Bed &amp; Pen Presets</h3>
+            <p data-i18n="cap5_desc">Configurable bed dimensions (180×180 to 300×300 or custom), reusable JSON pen presets, and small-detail backlash compensation.</p>
+          </div>
         </article>
         <article class="card">
-          <h3 data-i18n="cap6_title">Direct Control &amp; Frame Alignment</h3>
-          <p data-i18n="cap6_desc">Export standard G-code or send directly over LAN with live status, camera preview, and interactive corner-frame paper alignment.</p>
+          <div class="card-media" data-zoom-src="img/cap6.png">
+            <img src="img/cap6.png" alt="Direct Control &amp; Frame Alignment" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="cap6_title">Direct Control &amp; Frame Alignment</h3>
+            <p data-i18n="cap6_desc">Export standard G-code or send directly over LAN with live status, camera preview, and interactive corner-frame paper alignment.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -94,7 +124,6 @@
     <section id="release" class="section">
       <div class="section-head">
         <h2 data-i18n="rel_heading">Latest Release</h2>
-        <span id="rel-sub" class="section-meta"></span>
       </div>
 
       <div id="release-card" class="release-card">
@@ -137,7 +166,7 @@
     <div class="modal-backdrop" data-close-modal></div>
     <div class="zoom-box">
       <button type="button" class="modal-close zoom-close" data-close-modal aria-label="Close">×</button>
-      <img src="screenshot.png" alt="NibAxis full preview">
+      <img id="zoom-img" src="screenshot.png" alt="NibAxis preview">
     </div>
   </div>
 

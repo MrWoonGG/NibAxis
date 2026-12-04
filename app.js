@@ -155,7 +155,6 @@
   const downloadMeta = document.getElementById("download-meta");
   const releaseCard = document.getElementById("release-card");
   const olderBox = document.getElementById("older-releases");
-  const relSub = document.getElementById("rel-sub");
   const licenseModal = document.getElementById("license-modal");
   const licenseBody = document.getElementById("license-body");
 
@@ -321,7 +320,6 @@
     const primary = installer || portable || assets[0] || null;
 
     heroVersion.textContent = dateStr ? `${tag} · ${dateStr}` : tag;
-    relSub.textContent = dateStr;
 
     if (installer) {
       btnInstaller.href = installer.browser_download_url;
@@ -488,8 +486,16 @@
   });
 
   const zoomModal = document.getElementById("zoom-modal");
+  const zoomImg = document.getElementById("zoom-img");
   document.getElementById("preview").addEventListener("click", () => {
+    zoomImg.src = "screenshot.png";
     zoomModal.hidden = false;
+  });
+  document.querySelectorAll("[data-zoom-src]").forEach((el) => {
+    el.addEventListener("click", () => {
+      zoomImg.src = el.getAttribute("data-zoom-src");
+      zoomModal.hidden = false;
+    });
   });
 
   document.querySelectorAll("[data-close-modal]").forEach((el) => {
