@@ -1,0 +1,17 @@
+# Keep this public repo strictly for the website, docs, and release metadata
+.env
+.env.*
+*.py
+*.pyc
+*.pyd
+*.exe
+*.zip
+*.gcode
+*.3mf
+build/
+dist/
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

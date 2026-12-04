@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NibAxis — 2D Pen Plotter Control for 3D Printers</title>
+  <meta name="description" content="Turn your 3D printer into a 2D pen plotter — SVG/image import, smart path optimization, concentric fill, and direct G-code/printer control.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <img src="favicon.svg" alt="" width="24" height="24">
+        <span>NibAxis</span>
+      </a>
+      <nav class="nav">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#release">Release</a>
+        <a href="https://github.com/MrWoonGG/NibAxis" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="meta-line">
+          <span class="dot"></span>
+          <span>Windows x64</span>
+          <span class="sep">/</span>
+          <span id="hero-version">Loading release…</span>
+        </div>
+        <h1>Turn your 3D printer into a 2D pen plotter.</h1>
+        <p class="lead">
+          Import SVG, raster images, or vector text, optimize toolpaths with concentric EDT fill,
+          calibrate pen height safely, and send G-code straight to your printer.
+        </p>
+        <div class="actions">
+          <a id="download-btn" class="btn btn-primary" href="https://github.com/MrWoonGG/NibAxis/releases" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v7.25m0 0L5 6.75m3 3 3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="download-label">Download Latest</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/MrWoonGG/NibAxis/releases" target="_blank" rel="noopener">
+            All releases
+          </a>
+        </div>
+        <p id="download-meta" class="download-meta"></p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="bed-svg">
+          <rect x="1" y="1" width="358" height="258" rx="8" fill="#13161b" stroke="#252a32"/>
+          <!-- Bed grid -->
+          <g stroke="#1d2229" stroke-width="1">
+            <path d="M40 24v212M80 24v212M120 24v212M160 24v212M200 24v212M240 24v212M280 24v212M320 24v212"/>
+            <path d="M24 44h312M24 84h312M24 124h312M24 164h312M24 204h312"/>
+          </g>
+          <!-- Safe print margin -->
+          <rect x="34" y="34" width="292" height="184" rx="2" stroke="#2e3540" stroke-dasharray="4 4"/>
+          <!-- Concentric plotted path -->
+          <path d="M72 184 L124 68 L178 164 L228 74 L286 154" stroke="#00ae42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M82 184 L124 90 L178 184 L228 96 L276 164" stroke="#00ae42" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Travel move -->
+          <path d="M286 154 L252 62" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Nozzle dot -->
+          <circle cx="252" cy="62" r="4" fill="#ffffff"/>
+          <!-- Axis labels -->
+          <text x="34" y="238" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="10">0,0</text>
+          <text x="278" y="238" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="10">X / Y mm</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="section-head">
+        <h2>Capabilities</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>SVG, Raster &amp; Vector Text</h3>
+          <p>Load SVG paths, trace PNG/JPG bitmaps with threshold control, or lay out text using the built-in EN / UK / RU single-line vector font.</p>
+        </article>
+        <article class="card">
+          <h3>Concentric EDT Fill</h3>
+          <p>Euclidean distance transform fills closed shapes evenly down to the center spine and chains contours into continuous spiral moves.</p>
+        </article>
+        <article class="card">
+          <h3>5-Stage Path Optimizer</h3>
+          <p>Deduplication, RDP simplification, micro-gap joining, continuous backtracking over drawn strokes, and nearest-neighbor sorting.</p>
+        </article>
+        <article class="card">
+          <h3>Z-Calibration &amp; Safety Guard</h3>
+          <p>Interactive Z-height wizard, hard Z-floor validation in every G-code job, motor-hold safety lock, and instant hard E-STOP.</p>
+        </article>
+        <article class="card">
+          <h3>Universal Bed &amp; Pen Presets</h3>
+          <p>Configurable bed dimensions (180×180 to 300×300 or custom), reusable JSON pen presets, and small-detail backlash compensation.</p>
+        </article>
+        <article class="card">
+          <h3>Direct Control &amp; Frame Alignment</h3>
+          <p>Export standard G-code or send directly over LAN with live status, camera preview, and interactive corner-frame paper alignment.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="release" class="section">
+      <div class="section-head">
+        <h2>Latest Release</h2>
+        <a class="section-link" href="https://github.com/MrWoonGG/NibAxis/releases" target="_blank" rel="noopener">
+          View on GitHub →
+        </a>
+      </div>
+
+      <div id="release-card" class="release-card">
+        <div class="release-loading">Fetching latest release from GitHub…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>NibAxis · Windows x64</span>
+      <div class="footer-links">
+        <a href="https://github.com/MrWoonGG/NibAxis/blob/main/LICENSE.md" target="_blank" rel="noopener">License</a>
+        <a href="https://github.com/MrWoonGG/NibAxis/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/MrWoonGG/NibAxis" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
