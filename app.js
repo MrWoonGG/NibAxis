@@ -33,7 +33,10 @@
         "Налаштовуваний розмір столу (180×180 — 300×300 або власний), окремі JSON-пресети для кожної ручки та компенсація люфту на дрібних деталях.",
       cap6_title: "Прямий друк і розмітка рамки",
       cap6_desc:
-        "Експорт стандартного G-code або відправка по LAN із живим статусом, камерою та інтерактивним обведенням кутів аркуша.",
+        "Пряма відправка по LAN, живий статус, камера та розмітка кутів на принтерах Bambu Lab, а також експорт стандартного .gcode для будь-яких інших 3D-принтерів.",
+      compat_label: "Сумісність",
+      compat_text:
+        "Протестовано на принтерах Bambu Lab (пряме завантаження по LAN, живе керування та камера). На інших 3D-принтерах (Marlin, Klipper тощо) працює через ручний експорт .gcode на SD-карту, Fluidd, Mainsail чи OctoPrint.",
       rel_heading: "Останній реліз",
       rel_loading: "Завантаження інформації про реліз…",
       rel_empty: "Публічних релізів поки немає.",
@@ -80,7 +83,10 @@
         "Configurable bed dimensions (180×180 to 300×300 or custom), reusable JSON pen presets, and small-detail backlash compensation.",
       cap6_title: "Direct Control & Frame Alignment",
       cap6_desc:
-        "Export standard G-code or send directly over LAN with live status, camera preview, and interactive corner-frame paper alignment.",
+        "Direct LAN printing, live status, camera, and corner-frame alignment on Bambu Lab printers — plus standard .gcode export for any other 3D printer.",
+      compat_label: "Compatibility",
+      compat_text:
+        "Tested on Bambu Lab printers (direct LAN upload, live control & camera). For any other 3D printer (Marlin, Klipper, etc.), use manual .gcode export and load it via SD card, Fluidd, Mainsail, or OctoPrint.",
       rel_heading: "Latest Release",
       rel_loading: "Loading release info…",
       rel_empty: "No public releases yet.",
@@ -127,7 +133,10 @@
         "Настраиваемый размер стола (180×180 — 300×300 или свой), отдельные JSON-пресеты для каждой ручки и компенсация люфта на мелких деталях.",
       cap6_title: "Прямая печать и разметка рамки",
       cap6_desc:
-        "Экспорт стандартного G-code или отправка по LAN с живым статусом, камерой и интерактивной разметкой углов листа.",
+        "Прямая отправка по LAN, живой статус, камера и разметка углов на принтерах Bambu Lab, а также экспорт стандартного .gcode для любых других 3D-принтеров.",
+      compat_label: "Совместимость",
+      compat_text:
+        "Протестировано на принтерах Bambu Lab (прямая загрузка по LAN, живое управление и камера). На других 3D-принтерах (Marlin, Klipper и др.) работает через ручной экспорт .gcode на SD-карту, Fluidd, Mainsail или OctoPrint.",
       rel_heading: "Последний релиз",
       rel_loading: "Загрузка информации о релизе…",
       rel_empty: "Публичных релизов пока нет.",
